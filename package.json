@@ -1,0 +1,37 @@
+{
+  "name": "glamour-boutique-enniscorthy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/package-sites.mjs && bash scripts/validate-artifact.sh",
+    "build:vercel": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate:artifact": "bash scripts/validate-artifact.sh"
+  },
+  "dependencies": {
+    "@astrojs/react": "latest",
+    "@fontsource-variable/manrope": "latest",
+    "@fontsource-variable/newsreader": "latest",
+    "@tailwindcss/vite": "latest",
+    "astro": "latest",
+    "gsap": "latest",
+    "lenis": "latest",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "tailwindcss": "latest"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "typescript": "latest"
+  },
+  "displayName": "Glamour Boutique Enniscorthy"
+}

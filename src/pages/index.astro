@@ -1,0 +1,239 @@
+---
+import Header from '../components/Header';
+import ProductGallery from '../components/ProductGallery';
+import '../styles/global.css';
+
+const collections = [
+  { kicker: 'The soft arrival', title: 'Spring Pastels', copy: 'Powdered colour, quiet tailoring and silhouettes made for the first warm days.', brands: 'Peruzzi · Marie Mero', image: '/collections/spring-pastels.webp', tone: 'rose' },
+  { kicker: 'Turn up the colour', title: 'Bold Colour', copy: 'Confident shades and expressive prints for women who dress to feel completely themselves.', brands: 'Masai · Marie Mero', image: '/collections/bold-colour.webp', tone: 'coral' },
+  { kicker: 'Easy by nature', title: 'Coastal Casual', copy: 'Breton stripes, washed linen and the kind of layers that always look considered.', brands: 'Deck · Robell', image: '/collections/coastal-casual.webp', tone: 'sage' },
+  { kicker: 'An occasion, your way', title: 'Evening Edit', copy: 'Beautiful movement, elegant structure and just enough drama for a memorable entrance.', brands: 'Marie Mero · Peruzzi', image: '/collections/evening-edit.webp', tone: 'plum' },
+];
+
+const brands = [
+  { name: 'Peruzzi', origin: 'Italy', copy: 'Relaxed Mediterranean silhouettes with an unmistakably polished ease.', image: '/collections/spring-pastels.webp' },
+  { name: 'Robell', origin: 'Denmark', copy: 'Precision-cut trousers and separates designed to fit beautifully.', image: '/products/product-07.webp' },
+  { name: 'Deck', origin: 'France', copy: 'Coastal calm in stripes, linens and effortless everyday layers.', image: '/collections/coastal-casual.webp' },
+  { name: 'Marie Mero', origin: 'Belgium', copy: 'Statement dresses and occasion pieces that know how to make an entrance.', image: '/collections/evening-edit.webp' },
+  { name: 'Masai', origin: 'Copenhagen', copy: 'Danish simplicity with a bold, creative spirit and fluid shapes.', image: '/collections/bold-colour.webp' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Glamour Boutique Enniscorthy — honest fashion advice, beautiful European labels and new stock every week. Visit us at 26 Main Street, Enniscorthy." />
+    <meta name="theme-color" content="#D4819A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Glamour Boutique Enniscorthy | Honest Fashion Advice" />
+    <meta property="og:description" content="Beautiful clothes. Honest advice. A warm welcome since 1999." />
+    <meta property="og:image" content="/og-image.webp" />
+    <meta property="og:locale" content="en_IE" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://www.google.com" />
+    <link rel="preconnect" href="https://www.instagram.com" />
+    <title>Glamour Boutique Enniscorthy | Honest Fashion Advice</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header client:load />
+
+    <main id="main">
+      <section id="home" class="hero" aria-labelledby="hero-title">
+        <div class="hero__media" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 767px)" srcset="/hero-mobile.webp" />
+            <img src="/hero-editorial.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async" />
+          </picture>
+        </div>
+        <div class="hero__veil"></div>
+        <div class="hero__content page-shell">
+          <p class="eyebrow hero__eyebrow">Enniscorthy · Since 1999</p>
+          <h1 id="hero-title">Wear what feels<br /><em>wonderful.</em></h1>
+          <div class="hero__bottom">
+            <p>Beautiful European labels, a fresh delivery every week, and honest advice from women who truly listen.</p>
+            <a class="button button--light" href="#new-this-week">Discover this week <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <p class="hero__side-note" aria-hidden="true">HONEST FASHION ADVICE · 26 MAIN STREET</p>
+      </section>
+
+      <div class="ticker" aria-label="Brands and collections">
+        <div class="ticker__track">
+          {[...Array(2)].map(() => (
+            <div class="ticker__set" aria-hidden="true">
+              <span>Peruzzi</span><i>✦</i><span>New weekly</span><i>✦</i><span>Robell</span><i>✦</i><span>Occasion wear</span><i>✦</i><span>Deck</span><i>✦</i><span>Masai</span><i>✦</i><span>Marie Mero</span><i>✦</i>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <section id="collections" class="collections-section section-pad" aria-labelledby="collections-title">
+        <div class="page-shell section-heading reveal">
+          <div>
+            <p class="eyebrow">The collection rail</p>
+            <h2 id="collections-title">Four moods.<br /><em>One beautiful season.</em></h2>
+          </div>
+          <p class="section-intro">Curated with real wardrobes in mind — pieces that work together, feel good on and earn their place in your life.</p>
+        </div>
+        <div class="collections-viewport">
+          <div class="collections-track">
+            {collections.map((collection, index) => (
+              <article class={`collection-card collection-card--${collection.tone}`}>
+                <div class="collection-card__image">
+                  <img src={collection.image} width="768" height="1024" alt={`${collection.title} fashion edit`} loading="lazy" decoding="async" />
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <div class="collection-card__content">
+                  <p class="eyebrow">{collection.kicker}</p>
+                  <h3>{collection.title}</h3>
+                  <p>{collection.copy}</p>
+                  <small>{collection.brands}</small>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p class="swipe-hint">Swipe the rail <span aria-hidden="true">→</span></p>
+        </div>
+      </section>
+
+      <section id="new-this-week" class="products-section section-pad" aria-labelledby="new-title">
+        <div class="page-shell products-heading reveal">
+          <div>
+            <p class="eyebrow">Just unwrapped</p>
+            <h2 id="new-title">New this week</h2>
+          </div>
+          <div class="weekly-note"><span></span><p>Fresh deliveries land every week.<br />See something you love? Just ask us.</p></div>
+        </div>
+        <ProductGallery client:load />
+      </section>
+
+      <section id="brands" class="brands-section section-pad" aria-labelledby="brands-title">
+        <div class="page-shell brands-layout">
+          <div class="brands-sticky reveal">
+            <p class="eyebrow">Our labels</p>
+            <h2 id="brands-title">Europe’s best,<br /><em>chosen for you.</em></h2>
+            <p>Five distinctive houses. One considered collection, selected with fit, feel and real life in mind.</p>
+          </div>
+          <div class="brand-list">
+            {brands.map((brand, index) => (
+              <article class="brand-row reveal">
+                <p class="brand-row__number">{String(index + 1).padStart(2, '0')}</p>
+                <div><h3>{brand.name}</h3><p>{brand.copy}</p></div>
+                <p class="brand-row__origin">{brand.origin}</p>
+                <img src={brand.image} width="180" height="240" alt="" loading="lazy" decoding="async" />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="story" class="story-section" aria-labelledby="story-title">
+        <div class="story-image reveal">
+          <img src="/story-team.webp" width="900" height="1100" alt="A warm fashion styling moment at Glamour Boutique" loading="lazy" decoding="async" />
+          <div class="story-image__stamp"><span>26</span> years on<br />Main Street</div>
+        </div>
+        <div class="story-copy section-pad reveal">
+          <p class="eyebrow">Our story</p>
+          <h2 id="story-title">Fashion is personal.<br /><em>So are we.</em></h2>
+          <p class="story-lead">When Mary Hudson-Ryan opened Glamour in 1999, she built it around one simple belief: every woman deserves to feel wonderful in what she wears.</p>
+          <p>Today, Mary and her team — Miriam, Lyndsey, Nadia and Jo — still offer the same straight-talking, thoughtful advice. No pressure. No pretence. Just a warm welcome and a genuine eye for what suits you.</p>
+          <blockquote>“The best outfit is the one that makes you stand a little taller the moment you put it on.”<cite>— Mary Hudson-Ryan, Founder</cite></blockquote>
+          <div class="story-pillars">
+            <div><strong>1999</strong><span>Established</span></div>
+            <div><strong>5</strong><span>Personal stylists</span></div>
+            <div><strong>Weekly</strong><span>New arrivals</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="visit" class="visit-section section-pad" aria-labelledby="visit-title">
+        <div class="page-shell">
+          <div class="visit-heading reveal">
+            <p class="eyebrow">Come say hello</p>
+            <h2 id="visit-title">Your next favourite<br /><em>piece is waiting.</em></h2>
+          </div>
+          <div class="visit-grid">
+            <div class="visit-details reveal">
+              <div><p class="detail-label">Find us</p><address>26 Main Street<br />Enniscorthy<br />Co. Wexford, Ireland</address></div>
+              <div><p class="detail-label">Opening hours</p><p>Monday — Saturday<br />10am — 5.30pm</p><small>Closed Sundays</small></div>
+              <div><p class="detail-label">Call the boutique</p><a class="phone-link" href="tel:+353872954347">087 295 4347</a></div>
+              <a class="button button--dark" href="https://www.google.com/maps/dir/?api=1&destination=26+Main+Street+Enniscorthy+Wexford" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="map-wrap reveal">
+              <iframe title="Map showing Glamour Boutique at 26 Main Street, Enniscorthy" src="https://www.google.com/maps?q=26%20Main%20Street%2C%20Enniscorthy%2C%20Co.%20Wexford%2C%20Ireland&output=embed" width="600" height="520" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              <div class="map-card"><span>G</span><div><strong>Glamour Boutique</strong><small>26 Main Street, Enniscorthy</small></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="page-shell">
+        <div class="footer__top">
+          <a class="footer-wordmark" href="#home" aria-label="Glamour Boutique, back to top">Glamour<small>boutique · enniscorthy</small></a>
+          <p>Honest fashion advice.<br />Always.</p>
+        </div>
+        <div class="footer__middle">
+          <p>Every woman deserves to feel<br />wonderful in what she wears.</p>
+          <nav aria-label="Social links">
+            <a href="https://www.instagram.com/glamour.boutique.enniscorthy/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://www.facebook.com/GlamourBoutiqueEnniscorthy/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          </nav>
+        </div>
+        <div class="footer__bottom"><span>© {new Date().getFullYear()} Glamour Boutique Enniscorthy</span><span>Independent since 1999</span></div>
+      </div>
+    </footer>
+
+    <script>
+      import gsap from 'gsap';
+      import ScrollTrigger from 'gsap/ScrollTrigger';
+      import Lenis from 'lenis';
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const desktop = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches;
+
+      if (!reduced) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        if (desktop) {
+          const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.9 });
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+
+          const viewport = document.querySelector('.collections-viewport');
+          const track = document.querySelector('.collections-track');
+          if (viewport instanceof HTMLElement && track instanceof HTMLElement) {
+            const distance = () => Math.max(0, track.scrollWidth - window.innerWidth + 96);
+            gsap.to(track, {
+              x: () => -distance(),
+              ease: 'none',
+              scrollTrigger: {
+                trigger: viewport,
+                start: 'top 12%',
+                end: () => `+=${distance()}`,
+                pin: true,
+                scrub: 0.8,
+                invalidateOnRefresh: true,
+              },
+            });
+          }
+        }
+
+        gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => {
+          gsap.fromTo(el, { y: 32, opacity: 0 }, {
+            y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          });
+        });
+
+        gsap.fromTo('.hero__content > *', { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.12, ease: 'power3.out', delay: 0.15 });
+      }
+    </script>
+  </body>
+</html>
